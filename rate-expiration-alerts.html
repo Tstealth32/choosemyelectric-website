@@ -15,10 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Electric Rate Expiration Alerts &amp; Renewal Reminders | Choose My Electric">
   <meta name="twitter:description" content="Save your contract end date, enable app reminders and compare before renewal. Learn what expiration alerts do and how to check missing notifications.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./site.css?v=92ac39fbbdef">
+  
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,8 +37,11 @@
 }
   </script>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/site.css?v=92ac39fbbdef" as="style">
+  <link rel="stylesheet" href="/site-refresh.css?v=7cfa0644fa2c">
+  <script>document.documentElement.classList.add("refresh-nav-ready");</script>
 </head>
-<body data-page-type="rate-alerts">
+<body class="site-refresh" data-page-type="rate-alerts">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="page-shell">
     <header class="site-header">
@@ -88,13 +88,13 @@
             <span>Bill upload matching</span>
             <span>Track your current plan</span>
           </div>
-          <div class="cta-row">
+          <div class="cta-row feature-hero-actions">
             <a class="button button-primary premium-button" href="/app" data-app-download-link>Download the App</a>
             <a class="button button-secondary secondary-glass-button" href="/estimate">Compare Rates by ZIP</a>
           </div>
         </div>
 
-        <div class="premium-hero-visual zip-hero-visual reveal reveal-delay-1" aria-hidden="true">
+        <div class="premium-hero-visual zip-hero-visual feature-hero-preview reveal reveal-delay-1" aria-hidden="true">
           <div class="zip-hero-phone">
             <div class="zip-hero-phone-top">
               <p class="mini-label">Example reminder</p>
@@ -240,6 +240,7 @@
     </footer>
   </div>
 
-  <script src="./site.js?v=eec0a55ac8f0"></script>
+  <script src="./site.js?v=eec0a55ac8f0" onerror="document.documentElement.classList.remove('refresh-nav-ready')"></script>
+<script>if (!document.querySelector(".site-nav-toggle")) document.documentElement.classList.remove("refresh-nav-ready");</script>
 </body>
 </html>

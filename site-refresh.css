@@ -1,0 +1,285 @@
+/* Existing component structure stays in a lower-priority layer. The refresh
+   changes presentation only; forms, app hooks and comparison logic are retained. */
+@import url('./site.css?v=92ac39fbbdef') layer(legacy);
+:root {
+  --midnight: #102237; --ink: #102237; --ink-soft: #455563;
+  --teal: #00664c; --teal-bright: #00694f; --mint-soft: #eff6f1;
+  --line: #d4dfd8; --radius-xl: 12px; --radius-lg: 10px; --radius-md: 8px;
+  --section-gap: 56px; --max-width: 1180px;
+}
+body.site-refresh {
+  margin: 0; padding: 0; color: #102237; background: #fff;
+  font: 17px/1.65 Arial, Helvetica, sans-serif; color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+}
+.site-refresh :where(*) {
+  font-family: inherit; color: inherit; background-color: transparent;
+  background-image: none; box-shadow: none; text-shadow: none;
+  backdrop-filter: none; border-color: #d4dfd8;
+}
+.site-refresh::before, .site-refresh::after,
+.site-refresh :is(.content-hero, .premium-hero-visual, .content-card, .link-card, .blog-card,
+.sidebar-card, .feature-card, .glossy-card, .floating-dashboard-card, .app-cta-panel,
+.offer-card, .site-footer, .state-hub-map, .solar-visual-stage)::before,
+.site-refresh .solar-visual-stage::after { content: none; }
+.site-refresh .page-shell { overflow: visible; }
+.site-refresh :where(section, article, aside, div, form) { min-width: 0; }
+.site-refresh :is(h1, h2, h3, h4, p, a) { overflow-wrap: break-word; }
+.site-refresh :is(h1, h2, .solar-display-headline) {
+  font-family: 'Times New Roman', Times, serif; font-weight: 400;
+  letter-spacing: -.035em; line-height: 1.12; color: #102237;
+}
+.site-refresh h1 { font-size: clamp(40px, 4.6vw, 64px); max-width: 22ch; margin: 0 0 24px; text-transform: none; }
+.site-refresh h2 { font-size: clamp(29px, 3vw, 38px); margin: 0 0 18px; }
+.site-refresh h3 { font-size: 21px; line-height: 1.35; letter-spacing: -.4px; margin: 0 0 12px; }
+.site-refresh h4 { font-size: 18px; line-height: 1.4; }
+.site-refresh p { margin: 0 0 18px; }
+.site-refresh li + li { margin-top: 8px; }
+.site-refresh :is(p, li, .content-intro, .section-text, .card-subtext, .helper-text, .supporting-note, .article-meta, .muted, .source-note) { color: #455563; }
+.site-refresh :is(.content-intro, .section-text) { font-size: 18px; line-height: 1.7; max-width: 72ch; }
+.site-refresh .eyebrow { color: #006349; font: 700 12px/1.5 Arial, Helvetica, sans-serif; letter-spacing: .1em; text-transform: uppercase; background: none; border: 0; padding: 0; margin-bottom: 14px; }
+.site-refresh a { color: #006349; text-decoration: underline; text-underline-offset: 4px; }
+.site-refresh a:hover { color: #084c3a; }
+.site-refresh :is(a, button, input, select, summary):focus-visible { outline: 3px solid #00694f; outline-offset: 4px; }
+.site-refresh [hidden] { display: none !important; }
+.site-refresh .reveal { opacity: 1; transform: none; animation: none; }
+.site-refresh :is(.content-card, .link-card, .blog-card, .sidebar-card, .feature-card, .split-card, .rate-snapshot-card, .offer-card):hover { transform: none; box-shadow: none; }
+.site-refresh .section { width: min(89%, 1180px); padding: 48px 0; margin: 0 auto; }
+.site-refresh main { display: block; padding: 0; margin: 0; }
+.site-refresh .content-hero { padding: 52px 0 44px; border: 0; border-bottom: 1px solid #d4dfd8; border-radius: 0; overflow: visible; min-height: 0; }
+.site-refresh .section-heading { max-width: none; margin-bottom: 0; gap: 0; }
+.site-refresh .breadcrumb { font-size: 14px; margin-bottom: 28px; gap: 8px; color: #455563; }
+.site-refresh .breadcrumb a { font-weight: 400; }
+.site-refresh .content-layout { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(240px, 1fr); gap: 64px; align-items: start; }
+.site-refresh :is(.content-main, .content-sidebar) { display: grid; gap: 32px; }
+.site-refresh .content-sidebar { position: static; }
+.site-refresh .content-card { padding: 0 0 32px; border: 0; border-bottom: 1px solid #d4dfd8; border-radius: 0; overflow: visible; }
+.site-refresh .content-card:last-child { border-bottom: 0; }
+.site-refresh :is(.content-card, .article-body) :is(p, li) { line-height: 1.75; }
+.site-refresh .article-body { max-width: 76ch; }
+.site-refresh .article-body h2:not(:first-child) { margin-top: 36px; }
+.site-refresh :is(.sidebar-card, .control-card, .split-card, .feature-card, .link-card, .blog-card, .bullet-card, .app-feature-card, .comparison-card, .inline-cta-card, .app-handoff-card) {
+  padding: 28px; border: 1px solid #d4dfd8; border-radius: 10px; background: #fff;
+}
+.site-refresh :is(.sidebar-card, .app-funnel-card, .inline-cta-card-app, .comparison-card-app, .app-cta-panel, .closing-panel, .state-hub-market-panel, .solar-story-panel) { background: #eff6f1; color: #102237; }
+.site-refresh :is(.sidebar-card, .app-funnel-card) h2 { font-size: 30px; }
+.site-refresh .sidebar-card :is(h3, .eyebrow) { color: #102237; }
+.site-refresh .content-sidebar :is(p, li) { font-size: 15px; }
+.site-refresh .content-sidebar .button { width: 100%; }
+.site-refresh :is(.link-card-grid, .blog-grid, .city-links, .rate-snapshot-grid) { gap: 24px; }
+.site-refresh :is(.link-card, .blog-card) { border: 0; border-top: 1px solid #b9cbc1; border-radius: 0; padding: 24px 0; }
+.site-refresh :is(.city-link-card, .rate-snapshot-card, .state-watch-item, .metric-card, .solar-proof-card, .solar-benefit-card) { border: 1px solid #d4dfd8; border-radius: 8px; background: #eff6f1; padding: 22px; }
+.site-refresh .city-link-card { background: #fff; }
+.site-refresh .rate-snapshot-card strong { font-size: 21px; }
+.site-refresh :is(.text-link, .eyebrow-link) { min-height: 44px; display: inline-flex; align-items: center; padding: 7px 0; background: none; font-size: 15px; }
+.site-refresh .button { min-height: 48px; padding: 12px 20px; border-radius: 7px; font: 700 16px/1.35 Arial, Helvetica, sans-serif; text-decoration: none; text-align: center; white-space: normal; cursor: pointer; transition: background-color 150ms ease; }
+.site-refresh .button-primary, .site-refresh .premium-button { background: #00664c; color: #fff; border: 1px solid #00664c; }
+.site-refresh :is(.button-primary, .premium-button):hover { background: #004732; color: #fff; transform: none; }
+.site-refresh :is(.button-secondary, .secondary-glass-button) { background: #fff; color: #102237; border: 1px solid #85938f; }
+.site-refresh :is(.button-secondary, .secondary-glass-button):hover { background: #eff6f1; color: #102237; transform: none; }
+.site-refresh .button:disabled { opacity: .65; cursor: wait; }
+.site-refresh :is(.cta-row, .button-row) { gap: 12px; flex-wrap: wrap; }
+.site-refresh :is(.field > span, .offer-label) { font-size: 14px; font-weight: 700; color: #102237; }
+.site-refresh :is(.text-input, select) { background: #fff; color: #102237; border: 1px solid #85938f; border-radius: 7px; min-height: 50px; padding: 12px; font: 16px/1.4 Arial, Helvetica, sans-serif; width: 100%; max-width: 100%; }
+.site-refresh input::placeholder { color: #64746e; opacity: 1; }
+.site-refresh input:focus, .site-refresh select:focus { border-color: #00694f; }
+.site-refresh option { color: #102237; background: #fff; }
+.site-refresh :is(.hero-form, .premium-inline-form) { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; max-width: 720px; padding: 22px; margin-top: 26px; border: 1px solid #d4dfd8; border-radius: 10px; background: #eff6f1; }
+.site-refresh .hero-form .field { flex: 1 1 190px; }
+.site-refresh .hero-form .button { min-height: 50px; }
+.site-refresh :is(.faq-item, .solar-hero-more) { padding: 0; border: 0; border-bottom: 1px solid #c5d3ca; border-radius: 0; background: none; }
+.site-refresh :is(.faq-item, .solar-hero-more) summary { padding: 18px 38px 18px 0; min-height: 52px; font-size: 17px; line-height: 1.5; color: #102237; cursor: pointer; }
+.site-refresh .faq-item summary::after { color: #006349; background: #eff6f1; }
+.site-refresh .faq-item :is(p, ul), .site-refresh .solar-hero-more p { margin: 0; padding: 0 0 22px; color: #455563; }
+.site-refresh .faq-item ul { padding-left: 22px; }
+.site-refresh .faq-item .seo-accordion-body { padding: 0; }
+.site-refresh :is(.trust-strip, .premium-inline-trust, .solar-hero-pill-row) { gap: 8px; margin-block: 20px; }
+.site-refresh :is(.trust-strip, .premium-inline-trust, .solar-hero-pill-row) span,
+.site-refresh :is(.solar-supported-chip, .solar-program-pill, .solar-program-chip, .home-dashboard-chip, .home-dashboard-tags span, .offer-badge, .floating-dashboard-chip, .app-feature-pill) {
+  background: #eff6f1; color: #006349; border: 1px solid #cfdfd4; border-radius: 6px; font-size: 13px; padding: 7px 11px;
+}
+/* The same quiet header and footer as the refreshed homepage. */
+.site-refresh .site-header { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 22px; width: 100%; max-width: none; min-height: 86px; margin: 0; padding: 12px max(5.5%, calc((100% - 1180px)/2)); border: 0; border-bottom: 1px solid #e2e8e5; border-radius: 0; background: #fff; position: relative; top: auto; z-index: 5; }
+.site-refresh .brand { display: flex; flex: none; align-items: center; gap: 7px; color: #102237; text-decoration: none; }
+.site-refresh .brand-mark { width: 44px; height: 44px; border-radius: 0; }
+.site-refresh .brand-mark svg { width: 44px; height: 44px; }
+.site-refresh .brand-copy strong { font: 700 22px/1.2 Arial, Helvetica, sans-serif; letter-spacing: -.9px; }
+.site-refresh .brand-copy > span { font: 12px/1.5 Arial, Helvetica, sans-serif; color: #455563; max-width: 260px; }
+.site-refresh .site-nav { display: flex; flex-wrap: nowrap; align-items: center; gap: 22px; padding: 0; margin: 0; border: 0; border-radius: 0; }
+.site-refresh .site-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; color: #102237; font: 600 15px/1.3 Arial, Helvetica, sans-serif; white-space: nowrap; text-decoration: none; }
+.site-refresh .site-nav a:hover { text-decoration: underline; transform: none; }
+.site-refresh .site-nav .site-nav-app { border: 1px solid #617080; border-radius: 7px; padding: 9px 16px; }
+.site-refresh .site-nav-toggle { display: none; }
+.site-refresh .skip-link { position: absolute; top: -100px; left: 16px; transform: none; }
+.site-refresh .skip-link:focus { top: 8px; z-index: 50; background: #fff; padding: 12px; }
+.site-refresh .site-footer { display: block; width: 100%; max-width: none; margin: 30px 0 0; padding: 48px max(5.5%, calc((100% - 1180px)/2)); background: #102237; color: #dfece7; border: 0; border-radius: 0; font-size: 15px; }
+.site-refresh .site-footer :is(p, a, li, span) { color: #dfece7; }
+.site-refresh .site-footer :is(h2, h3, strong) { color: #fff; }
+.site-refresh .site-footer a { display: inline-block; padding-block: 9px; }
+.site-refresh .site-footer a:hover { color: #fff; }
+.site-refresh .site-footer a:focus-visible { outline-color: #95c8ae; }
+.site-refresh .site-footer .brand { display: inline-flex; }
+.site-refresh .footer-nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px; }
+.site-refresh .footer-group { display: block; }
+.site-refresh .footer-group strong { display: block; }
+.site-refresh .footer-group a { margin-right: 14px; }
+.site-refresh .copyright { padding: 24px 0 0; border: 0; margin: 0; }
+/* Tool states retain their existing IDs, logic, pricing and error behavior. */
+.site-refresh .estimate-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr); gap: 30px; }
+.site-refresh .estimate-grid .card-head h2 { font-size: 32px; }
+.site-refresh .estimate-grid :is(.helper-text, .card-subtext) { font-size: 15px; line-height: 1.65; }
+.site-refresh :is(.status-panel, .source-note, .scan-summary, .empty-state, .utility-choice-panel, .solar-state-copy) { background: #f3f7f4; border: 1px solid #c8d8ce; border-radius: 7px; padding: 18px; color: #455563; }
+.site-refresh :is(.status-panel.error, .status-panel[data-tone="error"]) { color: #8d2626; border-color: #b44b4b; background: #fff5f4; }
+.site-refresh .offer-card { border: 1px solid #c5d3ca; border-radius: 10px; background: #fff; padding: 24px; }
+.site-refresh .offer-card-featured { border: 2px solid #00664c; }
+.site-refresh :is(.offer-money strong, .metric-card strong, .quick-win-rate) { color: #006349; }
+.site-refresh .offer-money strong { font-size: 30px; }
+.site-refresh .quick-win-panel { background: #eff6f1; border: 1px solid #b4cdbd; border-radius: 10px; }
+.site-refresh .quick-win-rate-ring { border-radius: 10px; border: 0; background: #fff; color: #006349; }
+.site-refresh .quick-win-rate-ring::before { content: none; }
+.site-refresh .quick-win-rate-label { color: #455563; }
+.site-refresh .pill-option > span { background: #fff; color: #102237; border: 1px solid #85938f; border-radius: 7px; min-height: 44px; }
+.site-refresh .pill-option input:checked + span { background: #00664c; color: #fff; border-color: #00664c; }
+.site-refresh .pill-option input:focus-visible + span { outline: 3px solid #00694f; outline-offset: 3px; }
+.site-refresh .summary-strip { gap: 12px; }
+.site-refresh .zip-search-button { min-width: 0; }
+.site-refresh .estimate-skeleton-card { background: #eff6f1; border-radius: 8px; }
+/* Existing diagrams become flat, non-overlapping explanatory panels. */
+.site-refresh :is(.premium-hero-split, .content-hero-split) { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0, .9fr); gap: 48px; align-items: center; }
+.site-refresh :is(.premium-hero-visual, .state-hub-map, .solar-visual-card) { min-height: 0; border: 0; border-radius: 10px; background: #eff6f1; padding: 24px; }
+.site-refresh :is(.zip-hero-visual, .feature-hero-preview, .app-cta-panel-visual) { display: grid; gap: 20px; justify-items: center; width: 100%; }
+.site-refresh :is(.zip-hero-phone, .zip-hero-sidecard, .floating-dashboard-card, .phone-shell, .home-browser-mockup) { position: relative; inset: auto; transform: none; width: 100%; max-width: 380px; min-height: 0; background: #fff; border: 1px solid #b9cbc1; border-radius: 12px; padding: 22px; }
+.site-refresh :is(.zip-hero-phone-top, .zip-hero-plan, .zip-hero-button, .mini-card, .home-browser-panel, .home-dashboard-card, .home-dashboard-strip, .home-ecosystem-card, .solar-program-card) { background: #fff; color: #102237; border: 1px solid #d4dfd8; border-radius: 8px; }
+.site-refresh :is(.mini-card-accent, .mini-card-emerald, .home-browser-panel-primary, .home-dashboard-card-primary) { background: #eff6f1; }
+.site-refresh .phone-notch { background: #102237; }
+.site-refresh :is(.home-feature-icon, .home-dashboard-icon, .home-dashboard-icon-badge, .solar-icon-badge) { color: #006349; background: #eff6f1; border: 0; }
+.site-refresh .home-dashboard-strip { grid-template-columns: repeat(2, minmax(0,1fr)); padding: 12px; }
+.site-refresh .home-dashboard-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; }
+.site-refresh .home-dashboard-rate, .site-refresh .home-dashboard-savings { color: #006349; }
+.site-refresh .state-card-rail { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; gap: 24px; padding: 0; }
+.site-refresh .state-guide-card { min-height: 0; }
+.site-refresh .state-hub-map-image { width: 100%; height: auto; position: static; filter: none; }
+.site-refresh .state-hub-orb { display: none; }
+.site-refresh .state-guide-help-copy { color: #455563; }
+.site-refresh .state-hub-market-panel { padding: 32px; border-radius: 10px; }
+.site-refresh .state-hub-market-panel h2 { color: #102237; }
+.site-refresh .state-hub-market-phone { width: 100%; }
+.site-refresh .community-solar-hero { margin-top: 0; align-items: start; }
+.site-refresh .community-solar-hero h1 { font-size: clamp(36px,4vw,56px); max-width: 20ch; text-transform: none; letter-spacing: -.035em; margin: 0 0 18px; }
+.site-refresh .solar-display-headline { font-size: clamp(30px,3.4vw,44px); max-width: 20ch; margin: 0 0 20px; }
+.site-refresh .solar-display-headline span { color: #00694f; font-style: italic; }
+.site-refresh .solar-subheadline { max-width: none; font-size: 20px; }
+.site-refresh .solar-hero-grid { display: block; max-width: none; }
+.site-refresh .solar-visual-stage { min-height: 0; padding: 0; }
+.site-refresh .solar-visual-stage img { position: static; width: 100%; height: auto; transform: none; filter: none; }
+.site-refresh .solar-floating-chip { position: static; display: inline-block; margin: 10px 5px 0 0; transform: none; background: #fff; color: #102237; border: 1px solid #d4dfd8; }
+.site-refresh .solar-story-panel, .site-refresh .solar-program-showcase { padding: 30px; border: 1px solid #d4dfd8; border-radius: 10px; }
+.site-refresh .solar-journey-number { color: #006349; background: #fff; border: 1px solid #d4dfd8; }
+.site-refresh .solar-journey-step { background: none; border: 0; border-top: 1px solid #c5d3ca; border-radius: 0; }
+.site-refresh .solar-compare-table th { background: #eff6f1; color: #102237; }
+.site-refresh .solar-compare-table td { color: #455563; }
+.site-refresh .solar-checklist li::before { color: #006349; }
+.site-refresh .solar-table-wrap { overflow-x: auto; }
+.site-refresh .legal-main { width: min(89%, 820px); max-width: none; margin: 0 auto; padding: 52px 0; border: 0; border-radius: 0; background: #fff; }
+.site-refresh .legal-main h2 { margin-top: 36px; padding-top: 26px; border-top: 1px solid #d4dfd8; font-size: 30px; }
+.site-refresh .app-handoff { width: min(89%,820px); margin: 0 auto; padding-block: 60px; }
+.site-refresh .app-handoff-card h1 { max-width: none; font-size: 48px; }
+.site-refresh .sticky-app-shell { background: #fff; color: #102237; border: 1px solid #c5d3ca; border-radius: 10px; padding: 14px; }
+.site-refresh .sticky-app-dismiss { background: #eff6f1; color: #102237; min-width: 44px; min-height: 44px; }
+.site-refresh .sticky-app-copy span { color: #455563; }
+.site-refresh.has-sticky-app-cta { padding-bottom: 110px; }
+@media (max-width: 1100px) {
+  .site-refresh .site-nav { gap: 12px; }
+  .site-refresh .site-nav a { font-size: 14px; }
+  .site-refresh .brand-copy strong { font-size: 20px; }
+  .site-refresh .brand-copy > span { max-width: 210px; }
+  .site-refresh .content-layout { gap: 32px; }
+  .site-refresh :is(.premium-hero-split, .content-hero-split) { gap: 28px; }
+}
+@media (max-width: 980px) {
+  .site-refresh .site-header { flex-wrap: wrap; min-height: 76px; padding: 12px 5.5%; }
+  .site-refresh .site-nav { display: flex; flex-wrap: wrap; justify-content: start; width: 100%; gap: 8px 20px; padding-top: 12px; }
+  .site-refresh .site-nav a { font-size: 16px; white-space: normal; }
+  .site-refresh .has-mobile-nav .site-nav { display: none; }
+  .site-refresh .has-mobile-nav .site-nav.is-open { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); position: static; }
+  .site-refresh .has-mobile-nav .site-nav-toggle { display: flex; width: 44px; height: 44px; min-width: 44px; margin-left: auto; border: 0; border-radius: 4px; background: #fff; }
+  .site-refresh .site-nav-toggle span { background: #102237; }
+  .refresh-nav-ready .site-refresh .site-nav:not(.is-open) { display: none; }
+  .site-refresh :is(.content-layout, .estimate-grid, .solar-story-layout, .state-hub-market-panel, .home-ecosystem-card) { grid-template-columns: minmax(0,1fr); }
+  .site-refresh .content-sidebar { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .site-refresh .state-card-rail { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .site-refresh .footer-nav-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .site-refresh .home-dashboard-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .site-refresh { font-size: 16px; }
+  .site-refresh .section { padding-block: 32px; }
+  .site-refresh .content-hero { padding-block: 32px; }
+  .site-refresh h1 { font-size: clamp(36px,9.5vw,52px); max-width: none; }
+  .site-refresh :is(.content-hero h1, .app-handoff-card h1) { font-size: clamp(36px,9.5vw,52px); }
+  .site-refresh h2 { font-size: 30px; }
+  .site-refresh h3 { font-size: 20px; }
+  .site-refresh :is(.content-intro, .section-text) { font-size: 17px; }
+  .site-refresh .breadcrumb { margin-bottom: 22px; font-size: 13px; }
+  .site-refresh :is(.premium-hero-split, .content-hero-split, .content-sidebar, .manual-grid, .summary-strip, .home-dashboard-strip, .home-dashboard-grid, .solar-benefit-grid, .solar-proof-strip, .solar-program-showcase-grid) { grid-template-columns: minmax(0,1fr); }
+  .site-refresh :is(.sidebar-card, .control-card, .split-card, .feature-card, .app-handoff-card, .solar-story-panel, .solar-program-showcase) { padding: 22px; }
+  .site-refresh .hero-form { display: grid; grid-template-columns: 1fr; padding: 18px; }
+  .site-refresh .zip-search-row { grid-template-columns: 1fr; gap: 12px; }
+  .site-refresh .zip-search-button { width: 100%; }
+  .site-refresh .premium-hero-visual { padding: 20px; }
+  .site-refresh .state-hub-market-panel { padding: 22px; }
+  .site-refresh .state-guide-browser-head { display: block; }
+  .site-refresh .state-guide-help-copy { max-width: none; text-align: left; margin-top: 15px; }
+  .site-refresh .site-footer { padding-top: 36px; }
+  .site-refresh .sticky-app-copy span { display: none; }
+  .site-refresh .sticky-app-icon { display: none; }
+  .site-refresh .sticky-app-shell { display: flex; gap: 10px; align-items: center; }
+  .site-refresh .sticky-app-copy { flex: 1; }
+  .site-refresh .sticky-app-copy strong { font-size: 13px; line-height: 1.3; }
+  .site-refresh .sticky-app-button { padding: 10px 12px; font-size: 13px; }
+}
+@media (max-width: 430px) {
+  .site-refresh .brand-copy strong { font-size: 18px; }
+  .site-refresh .brand-copy > span { font-size: 11px; max-width: 195px; }
+  .site-refresh .brand-mark, .site-refresh .brand-mark svg { width: 36px; height: 36px; }
+  .site-refresh .site-header { gap: 8px; }
+  .site-refresh .state-card-rail { grid-template-columns: 1fr; }
+  .site-refresh .sticky-app-copy { display: none; }
+  .site-refresh .sticky-app-button { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .site-refresh *, .site-refresh *::before, .site-refresh *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+/* Remove legacy decoration on pseudo-elements without suppressing useful icons. */
+.site-refresh::before, .site-refresh::after,
+.site-refresh *::before, .site-refresh *::after { background-image: none; box-shadow: none; filter: none; }
+.site-refresh :is(.control-card, .comparison-card, .app-feature-card)::before,
+.site-refresh .quick-win-panel::after { content: none; }
+.site-refresh .content-hero .section-heading { display: flex; flex-direction: column; align-items: flex-start; }
+.site-refresh .content-hero .section-heading > .breadcrumb { order: -6; }
+.site-refresh .content-hero .section-heading > .eyebrow { order: -5; }
+.site-refresh .content-hero .section-heading > h1 { order: -4; }
+.site-refresh .content-hero .section-heading > .state-guide-subheadline { order: -3; }
+.site-refresh .content-hero .section-heading > .hero-form { order: -2; width: 100%; margin: 6px 0 28px; }
+.site-refresh[data-page-type="estimate"] .content-hero { padding-block: 32px 22px; }
+.site-refresh[data-page-type="estimate"] .content-hero h1 { font-size: clamp(36px,4vw,54px); max-width: none; }
+.site-refresh[data-page-type="estimate"] #estimate-tool { padding-top: 28px; }
+.site-refresh[data-page-type="estimate"] .input-grid { display: flex; flex-direction: column; }
+.site-refresh[data-page-type="estimate"] .estimate-note-accordion { order: 1; }
+.site-refresh .reveal { transition: none; }
+.site-refresh a[href^="mailto:"], .site-refresh .footer-group { overflow-wrap: anywhere; }
+.site-refresh .footer-group:nth-child(4) { grid-column: 1 / -1; }
+/* Keep the comparison table readable in its own scroll region on small screens. */
+.site-refresh .solar-table-wrap { max-width: 100%; }
+@media (max-width: 720px) {
+  .site-refresh[data-page-type="estimate"] .content-hero { padding-block: 24px 16px; }
+  .site-refresh[data-page-type="estimate"] .breadcrumb { margin-bottom: 16px; }
+  .site-refresh[data-page-type="estimate"] .content-hero h1 { margin-bottom: 16px; }
+  .site-refresh[data-page-type="estimate"] .content-intro { font-size: 16px; line-height: 1.55; margin-bottom: 12px; }
+  .site-refresh[data-page-type="estimate"] #estimate-tool { padding-top: 20px; }
+  .site-refresh[data-page-type="estimate"] .card-head h2 { font-size: 28px; margin-bottom: 0; }
+  .site-refresh[data-page-type="estimate"] .card-head { gap: 12px; margin-bottom: 20px; }
+}
+
+.site-refresh .zip-hero-visual { grid-template-columns: minmax(0,1fr); }
