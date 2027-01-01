@@ -129,6 +129,7 @@ function bindEstimateEvents() {
   estimateElements.zipCode?.addEventListener("input", () => {
     estimateState.zipCode = normalizeZip(estimateElements.zipCode.value);
     estimateElements.zipCode.value = estimateState.zipCode;
+    estimateElements.zipCode.removeAttribute("aria-invalid");
     clearUtilityChoices();
     syncCommodityVisibility();
   });
@@ -207,10 +208,13 @@ async function handleEstimateSubmit(event) {
   estimateState.zipCode = normalizedZip;
   resetManualInputs();
 
-  if (!normalizedZip) {
-    setStatus("Enter your ZIP code to continue.", "error");
+  if (normalizedZip.length !== 5) {
+    estimateElements.zipCode.setAttribute("aria-invalid", "true");
+    estimateElements.zipCode.focus();
+    setStatus("Enter a complete 5-digit ZIP code to continue.", "error");
     return;
   }
+  estimateElements.zipCode.removeAttribute("aria-invalid");
 
   syncCommodityVisibility();
   const region = detectRegion(normalizedZip, estimateState.commodity);
@@ -1855,7 +1859,8 @@ function extractFirstDecimal(value) {
 }
 
 function isOhioZip(zipCode) {
-  return zipInStateRanges(normalizeZip(zipCode), STATE_ZIP3_RANGES.OH);
+  const zip = normalizeZip(zipCode);
+  return zip.length === 5 && zipInStateRanges(zip, STATE_ZIP3_RANGES.OH);
 }
 
 function updateUtilityChoiceLabel() {
