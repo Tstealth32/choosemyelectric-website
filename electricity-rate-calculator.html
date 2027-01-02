@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electricity Rate Calculator | Choose My Electric</title>
+  <meta
+    name="description"
+    content="Would a lower electricity rate save you money? Compare two plans with your monthly kWh and supplier fees, then check rates by ZIP code with Choose My Electric."
+  >
+  <meta name="theme-color" content="#0f172a">
+  <link rel="canonical" href="https://www.choosemyelectric.com/electricity-rate-calculator">
+  <meta property="og:title" content="Electricity Rate Calculator | Choose My Electric">
+  <meta property="og:description" content="Would a lower electricity rate save you money? Compare two plans with your monthly kWh and supplier fees, then check rates by ZIP code with Choose My Electric.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.choosemyelectric.com/electricity-rate-calculator">
+  <meta property="og:site_name" content="Choose My Electric">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Electricity Rate Calculator | Choose My Electric">
+  <meta name="twitter:description" content="Would a lower electricity rate save you money? Compare two plans with your monthly kWh and supplier fees, then check rates by ZIP code with Choose My Electric.">
+  
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.choosemyelectric.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Electricity rate calculator",
+          "item": "https://www.choosemyelectric.com/electricity-rate-calculator"
+        }
+      ]
+    }
+  </script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/site.css?v=92ac39fbbdef" as="style">
+  <link rel="stylesheet" href="/site-refresh.css?v=7cfa0644fa2c">
+  <script>document.documentElement.classList.add("refresh-nav-ready");</script>
+  <link rel="stylesheet" href="/electricity-rate-calculator.css?v=b19f408e84ec">
+</head>
+<body class="site-refresh" data-page-type="rate-calculator" data-no-sticky-bar>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Choose My Electric home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 108 108" role="img" aria-hidden="true">
+            <rect x="12" y="12" width="84" height="84" rx="6" fill="#0F172A"></rect>
+            <path d="M60.8 25L36 59.5h15.4L47.2 83 72 48.4H56.6z" fill="#62C49A"></path>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>Choose My Electric</strong>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/estimate">Compare Rates</a>
+        <a href="/electric-rates-by-state">State Pages</a>
+        <a href="/community-solar">Community Solar</a>
+        <a href="/rate-expiration-alerts">Rate Alerts</a>
+        <a href="/electricity-supplier-faq">FAQ</a>
+        <a class="site-nav-app" href="/app" data-app-download-link>Download App</a>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="section rate-hero" aria-labelledby="rate-title">
+        <div class="rate-intro">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Electricity rate calculator</span>
+          </nav>
+          <h1 id="rate-title">Will a lower electricity rate <i>save you money?</i></h1>
+          <p class="content-intro">At 1,000 kWh, a 1¢ rate cut saves $10. A $5 monthly fee cuts that in half. Try your own numbers or <a href="/app" data-app-download-link data-cta-event="calculator_bill_click">upload your bill in the app</a>.</p>
+        </div>
+
+        <div class="rate-tool" aria-labelledby="rate-heading" role="region">
+          <h2 id="rate-heading">Compare two plans</h2>
+          <p id="rate-note">Enter flat supply rates only. We’ve filled in an example.</p>
+          <div id="rate-fields" hidden>
+            <div class="rate-usage">
+              <label for="kwh">Usage (kWh/month)</label>
+              <input class="text-input" id="kwh" type="text" value="1000" inputmode="numeric" autocomplete="off">
+            </div>
+            <div class="rate-pair">
+              <div>
+                <h3>Current plan</h3>
+                <label for="current-rate">Rate (¢/kWh)</label>
+                <input class="text-input" id="current-rate" aria-label="Rate (¢/kWh) for current plan" inputmode="decimal" type="text" value="15" autocomplete="off">
+                <label for="current-fee">Monthly fee ($)</label>
+                <input class="text-input" id="current-fee" aria-label="Monthly fee ($) for current plan" inputmode="decimal" type="text" value="0" autocomplete="off">
+              </div>
+              <div>
+                <h3>New offer</h3>
+                <label for="offer-rate">Rate (¢/kWh)</label>
+                <input class="text-input" id="offer-rate" aria-label="Rate (¢/kWh) for new offer" inputmode="decimal" type="text" value="14" autocomplete="off">
+                <label for="offer-fee">Monthly fee ($)</label>
+                <input class="text-input" id="offer-fee" aria-label="Monthly fee ($) for new offer" inputmode="decimal" type="text" value="5" autocomplete="off">
+              </div>
+            </div>
+            <div class="rate-answer" role="status" aria-atomic="true">
+              <strong id="difference"></strong>
+              <span id="totals"></span>
+            </div>
+            <button id="reset-rates" type="button">Reset example</button>
+          </div>
+          <noscript>Turn on JavaScript for the calculator or use the formula below. At 1,000 kWh, 15¢ with no fee costs $150. At 14¢ plus $5, supply costs $145.</noscript>
+        </div>
+
+        <div class="rate-download">
+          <h3>Let the app read your bill</h3>
+          <p>Upload a recent bill in Choose My Electric to find your supply rate and usage. Set a reminder before your contract ends.</p>
+          <div class="rate-stores" data-store-badge-row>
+            <a data-store-link="ios" data-cta-event="calculator_ios_click" href="https://apps.apple.com/us/app/choose-my-electric/id6762017797" aria-label="Download on the App Store"><img src="/assets/app-store-badge.svg" alt="Download on the App Store" width="180" height="53" loading="lazy"></a>
+            <a data-store-link="android" data-cta-event="calculator_android_click" href="https://play.google.com/store/apps/details?id=com.choosemyelectric.app&amp;pcampaignid=web_share" aria-label="Get it on Google Play"><img src="/assets/google-play-badge.svg" alt="Get it on Google Play" width="180" height="53" loading="lazy"></a>
+          </div>
+        </div>
+      </section>
+
+      <div class="rate-band">
+        <section class="section rate-zip" aria-labelledby="zip-title">
+          <div>
+            <h2 id="zip-title">Find electricity rates by ZIP code</h2>
+            <p>Check local offers for free. Availability depends on your utility and service address.</p>
+          </div>
+          <form data-zip-form action="/estimate" method="get">
+            <label for="service-zip">Service ZIP code</label>
+            <div>
+              <input class="text-input" id="service-zip" name="zip" type="text" required pattern="[0-9]{5}" maxlength="5" inputmode="numeric" autocomplete="postal-code" placeholder="Enter ZIP code" title="Enter a five-digit ZIP code">
+              <button class="button button-primary" type="submit">Compare rates <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <section class="section rate-math" aria-labelledby="math-title">
+        <div>
+          <h2 id="math-title">How much is 1¢ per kWh worth?</h2>
+          <p>At 500 kWh a month, a $5 fee wipes out a one-cent discount. Below that, the cheaper advertised rate costs more. Try both a low-use month and a high-use month before you switch.</p>
+          <p>For each plan, multiply your monthly kWh by the supply rate in cents, divide by 100, then add the monthly supplier fee. Compare the two amounts.</p>
+        </div>
+        <table>
+          <caption>Example savings at 1¢ less per kWh</caption>
+          <thead><tr><th scope="col">Usage</th><th scope="col">No extra fee</th><th scope="col">With $5 fee</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">300 kWh</th><td>$3 less</td><td>$2 more</td></tr>
+            <tr><th scope="row">500 kWh</th><td>$5 less</td><td>Same cost</td></tr>
+            <tr><th scope="row">1,000 kWh</th><td>$10 less</td><td>$5 less</td></tr>
+            <tr><th scope="row">2,000 kWh</th><td>$20 less</td><td>$15 less</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section rate-local" aria-labelledby="local-title">
+        <h2 id="local-title">Which electricity rate should I compare?</h2>
+        <p>Start with the supplier on your bill. If you already switched or use a town plan, your rate may differ from the utility’s default price. Choose your local guide for details.</p>
+        <div class="rate-markets">
+          <div><a href="/connecticut-electric-rates">Connecticut</a><p>Compare Eversource or United Illuminating Standard Service with offers on the Energize CT rate board.</p></div>
+          <div><a href="/district-of-columbia-electric-rates">Washington, DC</a><p>Compare offers on DC Power Connect with Pepco’s Standard Offer Service rate for the same period.</p></div>
+          <div><a href="/illinois-electric-rates">Illinois</a><p>Check the ComEd or Ameren Illinois Price to Compare and any municipal aggregation rate on your bill.</p></div>
+          <div><a href="/maine-electric-rates">Maine</a><p>Look up the Standard Offer for Central Maine Power or your specific Versant Power district.</p></div>
+          <div><a href="/maryland-electric-rates">Maryland</a><p>Check BGE, Pepco or your local utility’s Standard Offer Service. Your area may have few supplier offers.</p></div>
+          <div><a href="/massachusetts-electric-rates">Massachusetts</a><p>Compare your town’s community electricity price with Eversource or National Grid Basic Service where available.</p></div>
+          <div><a href="/new-jersey-electric-rates">New Jersey</a><p>Find the Price to Compare on your PSE&amp;G, JCP&amp;L, Atlantic City Electric or Rockland Electric bill.</p></div>
+          <div><a href="/new-york-electric-rates">New York</a><p>Check an ESCO offer against your utility’s supply price for the same period. Con Edison prices can change monthly.</p></div>
+          <div><a href="/ohio-electric-rates">Ohio</a><p>Match your utility’s Price to Compare with the right Energy Choice Ohio Apples to Apples chart.</p></div>
+          <div><a href="/pennsylvania-electric-rates">Pennsylvania</a><p>Find your utility’s Price to Compare on a PECO or PPL bill. Check PA electric suppliers on PA Power Switch.</p></div>
+          <div><a href="/rhode-island-electric-rates">Rhode Island</a><p>Check Rhode Island Energy’s Last Resort Service price alongside your town’s community electricity plan.</p></div>
+          <div><a href="/texas-electricity-plans">Texas</a><p>Shopping on Power to Choose Texas? Use the Electricity Facts Label to compare electricity providers. Check bill credits and delivery fees at your usage.</p></div>
+        </div>
+      </section>
+
+      <section class="section rate-questions" aria-labelledby="questions-title">
+        <h2 id="questions-title">Before you switch electric suppliers</h2>
+        <div>
+          <details open><summary>Where is the price per kWh on my bill?</summary>
+            <p>Look for supply, generation or energy charges. Enter 15 for a rate of $0.15/kWh. Use the same types of charges for both plans. Dividing the full bill by usage would include delivery and other charges.</p>
+          </details>
+          <details><summary>Why is my electric bill so high if my rate went down?</summary>
+            <p>Compare kWh per day on the last two bills. More days in the billing cycle, heating or cooling can raise usage. Check delivery charges and taxes separately. The calculator estimates supply and monthly supplier fees only.</p>
+          </details>
+          <details><summary>How do I compare cheap electricity plans with bill credits?</summary>
+            <p>Check whether you earn the credit in a low-use month. Tiered rates, minimum usage fees, time-of-use pricing and conditional credits need a separate calculation using the plan terms. Avoid entering a bundled average price here.</p>
+          </details>
+          <details><summary>Is switching worth an early termination fee?</summary>
+            <p>If you save $5 per month, it takes 10 months to recover a $50 cancellation fee. Check how long the price lasts and <a href="/blog/when-to-switch-electric-suppliers">when your contract ends</a>. Savings can change with usage and renewal terms.</p>
+          </details>
+          <a class="button button-primary" href="/app" data-app-download-link data-cta-event="calculator_app_click">Get Choose My Electric</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <a class="brand brand-footer" href="/">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 108 108" role="img" aria-hidden="true">
+                <rect x="12" y="12" width="84" height="84" rx="6" fill="#0F172A"></rect>
+                <path d="M60.8 25L36 59.5h15.4L47.2 83 72 48.4H56.6z" fill="#62C49A"></path>
+              </svg>
+            </span>
+            <span class="brand-copy">
+              <strong>Choose My Electric</strong>
+              <span>Practical electric-rate guides with a clear path into the app.</span>
+            </span>
+          </a>
+        </div>
+        <div class="footer-nav-grid">
+          <div class="footer-group">
+            <strong>Compare</strong>
+            <a href="/">Home</a>
+            <a href="/estimate">Compare Rates</a>
+            <a href="/compare-electric-rates-by-zip">Compare by ZIP</a>
+          </div>
+          <div class="footer-group">
+            <strong>States</strong>
+            <a href="/electric-rates-by-state">All state guides</a>
+            <a href="/pennsylvania-electric-rates">Pennsylvania</a>
+            <a href="/ohio-electric-rates">Ohio</a>
+            <a href="/texas-electricity-plans">Texas</a>
+          </div>
+          <div class="footer-group">
+            <strong>More markets</strong>
+            <a href="/maryland-electric-rates">Maryland</a>
+            <a href="/new-jersey-electric-rates">New Jersey</a>
+            <a href="/new-york-electric-rates">New York</a>
+            <a href="/illinois-electric-rates">Illinois</a>
+          </div>
+          <div class="footer-group">
+            <strong>Learn</strong>
+            <a href="/rate-expiration-alerts">Rate Alerts</a>
+            <a href="/how-to-switch-electric-suppliers">How to Switch</a>
+            <a href="/electricity-supplier-faq">FAQ</a>
+          </div>
+          <div class="footer-group">
+            <strong>More</strong>
+            <a href="/blog">Blog</a>
+            <a href="/community-solar">Community solar</a>
+            <a href="/app" data-app-download-link>Download the App</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+      <p class="footer-note">© <span data-current-year></span> Choose My Electric. Compare rates and track your plan in the app.</p>
+    </footer>
+  </div>
+
+  <script src="/site.js?v=eec0a55ac8f0" onerror="document.documentElement.classList.remove('refresh-nav-ready')"></script>
+<script>if (!document.querySelector(".site-nav-toggle")) document.documentElement.classList.remove("refresh-nav-ready");</script>
+  <script src="/electricity-rate-calculator.js?v=06723a70da44"></script>
+</body>
+</html>
