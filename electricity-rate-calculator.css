@@ -1,0 +1,81 @@
+.site-refresh .rate-hero {
+  display: grid;
+  grid-template-columns: 1fr minmax(420px, 46%);
+  grid-template-rows: auto auto;
+  column-gap: 7%;
+  padding-block: 52px 60px;
+}
+.rate-intro { align-self: end; }
+.rate-intro h1 { max-width: 17ch; font-size: clamp(44px, 4.45vw, 66px); }
+.rate-intro i { color: #00664c; }
+.rate-intro .content-intro { font-size: 20px; line-height: 1.5; margin-bottom: 0; }
+.rate-download { align-self: start; margin-top: 28px; border-top: 1px solid var(--line); padding-top: 24px; }
+.rate-download h3 { margin-bottom: 6px; }
+.rate-download p { line-height: 1.5; }
+.rate-stores { display: flex; flex-wrap: wrap; gap: 12px; }
+.rate-stores img { display: block; width: 153px; height: auto; }
+.rate-tool {
+  grid-column: 2; grid-row: 1 / 3;
+  padding: clamp(22px, 2.65vw, 36px);
+  border-radius: 15px; border: 1px solid #c6dcd0; background: #eff6f1;
+  align-self: center;
+}
+.rate-tool h2, .rate-zip h2 { margin-bottom: 8px; }
+.rate-tool p, .rate-zip p { line-height: 1.5; font-size: 16px; }
+.rate-usage { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid #c2d5c9; }
+.rate-usage label, .rate-zip label { font-size: 16px; font-weight: 700; }
+.rate-usage .text-input { width: 46%; }
+.rate-tool .text-input { font-size: 19px; min-height: 46px; padding: 8px 12px; font-variant-numeric: tabular-nums; }
+.rate-tool input[aria-invalid=true] { border: 2px solid #a2280a; }
+.rate-pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; padding: 17px 0 22px; }
+.rate-pair h3 { font-size: 18px; margin: 0; }
+.rate-pair label { display: block; font-size: 15px; margin: 9px 0 4px; }
+.rate-answer { background: #102237; color: white; border-radius: 9px; padding: 18px 20px; line-height: 1.35; overflow-wrap: anywhere; }
+.rate-answer strong { font: 400 clamp(26px, 2.3vw, 34px)/1.15 'Times New Roman', serif; }
+.rate-answer span { display: block; color: #dcf4e9; font-size: 15px; margin-top: 6px; }
+#reset-rates { display: block; margin: 8px auto -12px; border: 0; color: #00563e; cursor: pointer; padding: 10px; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+.rate-band { background: #f2f6fa; }
+.site-refresh .rate-zip, .rate-math, .rate-questions { display: grid; grid-template-columns: 1fr 46%; gap: 7%; align-items: center; }
+.rate-zip p, .rate-math p:last-child { margin-bottom: 0; }
+.rate-zip form > div { display: flex; gap: 12px; margin-top: 6px; }
+.rate-zip input { min-width: 0; flex: 1; }
+.rate-math table { width: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; }
+.rate-math caption { text-align: left; font-weight: bold; padding-bottom: 12px; }
+.rate-math :is(td,th) { text-align: right; padding: 11px 10px; border-bottom: 1px solid var(--line); }
+.rate-math th:first-child { text-align: left; }
+.rate-math thead { background: var(--mint-soft); }
+.rate-local, .rate-questions { border-top: 1px solid var(--line); }
+.rate-local > p { max-width: 78ch; }
+.rate-markets { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 23px 4%; margin-top: 30px; }
+.rate-markets div { border-top: 1px solid var(--line); padding-top: 14px; }
+.rate-markets a { font-weight: bold; font-size: 18px; }
+.rate-markets p { font-size: 16px; line-height: 1.5; margin: 6px 0 0; }
+.site-refresh .rate-questions { grid-template-columns: 34% 1fr; align-items: start; }
+.rate-questions details { margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+.rate-questions summary { padding: 16px 0; font-weight: bold; cursor: pointer; }
+.rate-questions details:first-child summary { padding-top: 0; }
+.rate-questions .button { display: inline-flex; margin-top: 26px; }
+@media (max-width: 920px) {
+  .site-refresh :is(.rate-hero, .rate-zip, .rate-math, .rate-questions) { grid-template-columns: minmax(0, 1fr); gap: 24px; max-width: 660px; padding-block: 32px; }
+  .rate-tool { grid-column: auto; grid-row: auto; }
+  .rate-download { padding: 0; margin: 0; border: 0; }
+  .rate-markets { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .rate-questions h2 { margin: 0; }
+}
+@media (max-width: 540px) {
+  .site-refresh .rate-hero { padding-top: 22px; }
+  .rate-intro .breadcrumb { margin-bottom: 14px; }
+  .rate-intro h1 { font-size: clamp(36px, 10vw, 46px); margin-bottom: 12px; }
+  .rate-intro .content-intro { font-size: 17px; }
+  .rate-tool { padding: 18px 14px; }
+  .rate-pair { gap: 12px; }
+  .rate-pair h3 { font-size: 16px; }
+  .rate-pair label { font-size: 14px; }
+  .rate-answer { padding: 16px 12px; }
+  .rate-answer span { font-size: 14px; }
+  .rate-zip form > div { flex-direction: column; }
+  .rate-stores { flex-wrap: nowrap; gap: 8px; }
+  .rate-math table { font-size: 14px; line-height: 1.4; }
+  .rate-math :is(td,th) { padding: 10px 4px; }
+  .rate-markets { grid-template-columns: minmax(0,1fr); gap: 16px; }
+}

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.choosemyelectric.com/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.choosemyelectric.com/estimate</loc>
@@ -207,5 +207,9 @@
   <url>
     <loc>https://www.choosemyelectric.com/terms</loc>
     <lastmod>2026-09-21</lastmod>
+  </url>
+  <url>
+    <loc>https://www.choosemyelectric.com/electricity-rate-calculator</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
 </urlset>
